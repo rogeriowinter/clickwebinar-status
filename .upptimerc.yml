@@ -3,6 +3,10 @@
 owner: rogeriowinter
 repo: clickwebinar-status
 
+# Quem recebe o aviso (pelo GitHub) quando uma parte cai.
+assignees:
+  - rogeriowinter
+
 secrets:
   - CHAVE_DA_SAUDE
 
