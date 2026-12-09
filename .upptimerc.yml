@@ -1,31 +1,118 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Página de status da ClickWebinar (etapa 6, decisão 0183). Os endereços de /saude pedem a chave da
+# saúde, guardada como secret do repositório (CHAVE_DA_SAUDE); ela nunca aparece aqui.
+owner: rogeriowinter
+repo: clickwebinar-status
+
+secrets:
+  - CHAVE_DA_SAUDE
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Páginas de inscrição
+    slug: paginas
+    url: https://clickwebinar.live/saude
+    headers:
+      - "Authorization: Bearer $CHAVE_DA_SAUDE"
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+  - name: Sala ao vivo
+    slug: sala
+    url: https://clickwebinar.live/saude/sala
+    headers:
+      - "Authorization: Bearer $CHAVE_DA_SAUDE"
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+  - name: Presença e métricas
+    slug: eventos
+    url: https://clickwebinar.live/saude/eventos
+    headers:
+      - "Authorization: Bearer $CHAVE_DA_SAUDE"
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+  - name: Inscrições e consultas
+    slug: consulta
+    url: https://clickwebinar.live/saude/consulta
+    headers:
+      - "Authorization: Bearer $CHAVE_DA_SAUDE"
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+  - name: Painel
+    slug: painel
+    url: https://painel-prova.clickwebinar.com.br
+    maxResponseTime: 5000
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.clickwebinar.com.br
+  logoUrl: https://raw.githubusercontent.com/rogeriowinter/clickwebinar-status/master/assets/simbolo-clickwebinar.svg
+  name: ClickWebinar
+  introTitle: "Situação da ClickWebinar"
+  introMessage: Acompanhe aqui se as páginas, as salas e o painel estão funcionando. A conferência roda a cada 5 minutos, de fora da plataforma.
   navbar:
-    - title: Status
+    - title: Situação
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+i18n:
+  activeIncidents: Incidentes em andamento
+  allSystemsOperational: Todos os sistemas estão funcionando
+  incidentReport: "Relato do incidente #$NUMBER →"
+  activeIncidentSummary: Aberto em $DATE, com $POSTS atualizações
+  incidentTitle: Incidente $NUMBER
+  incidentDetails: Detalhes do incidente
+  incidentFixed: Resolvido
+  incidentOngoing: Em andamento
+  incidentOpenedAt: Aberto em
+  incidentClosedAt: Resolvido em
+  incidentViewOnGitHub: Ver no GitHub
+  incidentCommentSummary: Publicado em $DATE por $AUTHOR
+  incidentBack: ← Voltar aos incidentes
+  pastIncidents: Incidentes anteriores
+  pastIncidentsResolved: Resolvido em $MINUTES minutos, com $POSTS atualizações
+  liveStatus: Situação agora
+  overallUptime: "Disponibilidade geral: $UPTIME"
+  overallUptimeTitle: Disponibilidade geral
+  averageResponseTime: "Tempo médio de resposta: $TIMEms"
+  averageResponseTimeTitle: Tempo médio de resposta
+  sevelDayResponseTime: Tempo de resposta em 7 dias
+  responseTimeMs: Tempo de resposta (ms)
+  up: Funcionando
+  down: Fora do ar
+  degraded: Lento
+  ms: ms
+  loading: Carregando
+  navGitHub: GitHub
+  footer: Página de status da ClickWebinar
+  rateLimitExceededTitle: Limite de consultas atingido
+  rateLimitExceededIntro: Esta página consultou o GitHub muitas vezes na última hora a partir da sua conexão. Tente de novo em alguns minutos.
+  rateLimitExceededWhatDoesErrorMean: O que isso quer dizer?
+  rateLimitExceededErrorMeaning: A página lê a situação pelo GitHub, que permite 60 consultas por hora para cada conexão.
+  rateLimitExceededErrorHowCanFix: Como resolver?
+  rateLimitExceededErrorFix: Espere até uma hora e abra a página de novo.
+  rateLimitExceededGeneratePAT: Como gerar um token pessoal do GitHub
+  rateLimitExceededHasSet: Você tem um token pessoal configurado.
+  rateLimitExceededRemoveToken: Remover token
+  rateLimitExceededGitHubPAT: Token pessoal do GitHub
+  rateLimitExceededCopyPastePAT: Cole o seu token
+  rateLimitExceededSaveToken: Salvar token
+  errorTitle: Algo deu errado
+  errorIntro: Não conseguimos carregar a situação agora.
+  errorText: Tente de novo em alguns instantes.
+  errorHome: Voltar ao início
+  pastScheduledMaintenance: Manutenções anteriores
+  scheduledMaintenance: Manutenção programada
+  scheduledMaintenanceSummaryStarted: Começou em $DATE, com duração de $DURATION minutos
+  scheduledMaintenanceSummaryStarts: Começa em $DATE, com duração de $DURATION minutos
+  startedAt: Começou em
+  startsAt: Começa em
+  duration: Duração
+  durationMin: $DURATION minutos
+  incidentCompleted: Concluída
+  incidentScheduled: Programada
+  duration24H: 24h
+  duration7D: 7 dias
+  duration30D: 30 dias
+  duration1Y: 1 ano
+  durationAll: tudo
+  locale: pt-BR
