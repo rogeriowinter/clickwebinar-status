@@ -1,0 +1,27 @@
+# Publica a página de status própria da ClickWebinar (pasta pagina/) no GitHub Pages.
+# Ela lê os dados que os robôs do Upptime gravam em history/ e os incidentes abertos por eles,
+# então não precisa ser publicada de novo a cada conferência. Substitui o Static Site CI do modelo.
+name: Página de status
+on:
+  push:
+    branches: [master]
+    paths: ["pagina/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pagina-de-status
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./pagina
+          cname: status.clickwebinar.com.br
+          force_orphan: true
+          user_name: "Upptime Bot"
+          user_email: "73812536+upptime-bot@users.noreply.github.com"
