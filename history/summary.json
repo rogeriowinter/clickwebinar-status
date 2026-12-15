@@ -40,18 +40,20 @@
     "url": "https://clickwebinar.live/saude/eventos",
     "icon": "https://icons.duckduckgo.com/ip3/clickwebinar.live.ico",
     "slug": "eventos",
-    "status": "up",
+    "status": "down",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.97%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 393,
-    "timeDay": 520,
-    "timeWeek": 393,
-    "timeMonth": 393,
-    "timeYear": 393,
-    "dailyMinutesDown": {}
+    "time": 803,
+    "timeDay": 2302,
+    "timeWeek": 803,
+    "timeMonth": 803,
+    "timeYear": 803,
+    "dailyMinutesDown": {
+      "2026-12-15": 0
+    }
   },
   {
     "name": "Inscrições e consultas",
