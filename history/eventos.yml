@@ -1,7 +1,7 @@
 url: https://clickwebinar.live/saude/eventos
-status: up
-code: 200
-responseTime: 409
-lastUpdated: 2026-12-15T21:51:10.399Z
+status: down
+code: 503
+responseTime: 4152
+lastUpdated: 2026-12-15T23:36:35.046Z
 startTime: 2026-12-09T09:34:32.851Z
 generator: Upptime <https://github.com/upptime/upptime>
