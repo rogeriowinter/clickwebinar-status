@@ -297,7 +297,7 @@
       .map((a) => {
         const nome = nomeDe(a.slug)
         const minutos = (Date.now() - a.aberto) / 60000
-        return `<article class="ativo ${a.tipo}"><h3>${esc(nome)} ${a.tipo === 'lento' ? 'está lento' : 'está fora do ar'}</h3><p>Desde ${quando(a.aberto)}, há ${duracao(minutos)}.</p></article>`
+        return `<article class="ativo ${a.tipo}"><h3>${esc(nome)}${a.tipo === 'lento' ? ': lento' : ': fora do ar'}</h3><p>Desde ${quando(a.aberto)}, há ${duracao(minutos)}.</p></article>`
       })
       .join('')
 
@@ -330,7 +330,7 @@
     $('historico').innerHTML = lista.length
       ? `<ul class="incidentes">${lista.map((p) => {
           const nome = nomeDe(p.slug)
-          return `<li><strong>${esc(nome)} ${p.tipo === 'lento' ? 'ficou lento' : 'ficou fora do ar'}</strong><p>${data(p.aberto)}, das ${hora(p.aberto)} às ${hora(p.fechado)}. Resolvido em ${duracao((p.fechado - p.aberto) / 60000)}.</p></li>`
+          return `<li><strong>${esc(nome)}${p.tipo === 'lento' ? ': lento' : ': fora do ar'}</strong><p>${data(p.aberto)}, das ${hora(p.aberto)} às ${hora(p.fechado)}. Resolvido em ${duracao((p.fechado - p.aberto) / 60000)}.</p></li>`
         }).join('')}</ul>`
       : '<p class="vazio">Nenhum incidente nos últimos 90 dias.</p>'
 
